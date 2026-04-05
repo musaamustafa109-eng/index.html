@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel Wear</title>
+
+<!-- Luxury Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #f6fff8, #e6f5ec);
+  color: #222;
+}
+
+/* Header */
+header {
+  background: #0b3d2e;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  letter-spacing: 4px;
+  animation: fadeDown 1s ease;
+}
+
+/* Container */
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Slider */
+.slider {
+  position: relative;
+  max-width: 600px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+}
+
+.slide img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease;
+}
+
+.slide img:hover {
+  transform: scale(1.08);
+}
+
+.active {
+  display: block;
+}
+
+/* Price */
+.price {
+  text-align: center;
+  margin: 25px 0;
+  animation: fadeUp 1.2s ease;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: gray;
+  font-size: 18px;
+}
+
+.new-price {
+  color: #0b3d2e;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.discount {
+  background: gold;
+  padding: 6px 12px;
+  border-radius: 10px;
+  margin-left: 10px;
+  font-size: 14px;
+}
+
+/* Description */
+.desc {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  line-height: 1.8;
+  animation: fadeUp 1.4s ease;
+}
+
+.desc h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Buttons */
+.btn {
+  display: block;
+  width: 230px;
+  margin: 20px auto;
+  text-align: center;
+  padding: 14px;
+  background: #0b3d2e;
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #145c44;
+  transform: translateY(-3px);
+}
+
+/* WhatsApp Pulse */
+.whatsapp {
+  background: #25D366;
+  animation: pulse 2s infinite;
+}
+
+.whatsapp:hover {
+  background: #1ebe5d;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  PARALLEL WEAR
+</header>
+
+<div class="container">
+
+  <!-- Slider -->
+  <div class="slider">
+    <div class="slide active">
+      <img src="https://i.postimg.cc/fTbN7VwT/New_Project_1_Copy_C536D80.png" alt="Front">
+    </div>
+    <div class="slide">
+      <img src="https://i.postimg.cc/vBdy5XBf/New_Project_1_Copy_4EC3B87.png" alt="Back">
+    </div>
+  </div>
+
+  <!-- Price -->
+  <div class="price">
+    <span class="old-price">Rs. 7999</span><br>
+    <span class="new-price">Rs. 2199</span>
+    <span class="discount">70% OFF</span>
+  </div>
+
+  <!-- Description -->
+  <div class="desc">
+    <h2>Luxury Ishq T-Shirt</h2>
+
+    <p>
+      Step into elegance with Parallel Wear’s signature Ishq T-shirt — crafted for those who carry depth, meaning, and bold identity.
+    </p>
+
+    <p>
+      The front showcases a minimal yet powerful “عشق؟” design, while the back expresses artistic Urdu typography blended with modern street aesthetics.
+    </p>
+
+    <p>
+      ✔ Premium breathable fabric <br>
+      ✔ Ultra-soft luxury feel <br>
+      ✔ Unique artistic expression <br>
+      ✔ Perfect for casual & streetwear
+    </p>
+
+    <p>
+      This is not just clothing — it’s a statement of identity.
+    </p>
+  </div>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/923172770726?text=I want to order Ishq T-Shirt" class="btn whatsapp">
+    Order on WhatsApp
+  </a>
+
+</div>
+
+<!-- Slider Script -->
+<script>
+let slides = document.querySelectorAll('.slide');
+let index = 0;
+
+setInterval(() => {
+  slides[index].classList.remove('active');
+  index = (index + 1) % slides.length;
+  slides[index].classList.add('active');
+}, 2500);
+</script>
+
+</body>
+</html>
